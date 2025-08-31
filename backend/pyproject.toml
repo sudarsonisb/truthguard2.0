@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spot-fake-backend"
+version = "1.0.0"
+description = "FastAPI URL Safety Analyzer with Gemini 2.5 Pro AI"
+authors = [
+    {name = "Sudarson Roy Pratihar", email = "author@example.com"}
+]
+readme = "docs/README.md"
+requires-python = ">=3.13"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.20.0",
+    "pydantic>=2.0.0",
+    "httpx>=0.25.0",
+    "dnspython>=2.4.0",
+    "certifi",
+    "pyOpenSSL",
+    "cryptography",
+    "python-dotenv>=1.0.0",
+    "google-generativeai>=0.3.0",
+    "aiofiles",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=22.0",
+    "flake8>=4.0",
+    "mypy>=0.991"
+]
+
+[project.scripts]
+spot-fake-server = "spot_fake_backend.scripts.start_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
